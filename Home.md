@@ -1,1 +1,5 @@
-Welcome to the sysadmin wiki!
+# Notas de apoyo al SysAdmin de Linux
+
+[algo](Bienvenido)
+
+Saludos
