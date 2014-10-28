@@ -1,6 +1,7 @@
 # Notas de apoyo al SysAdmin de Linux
 
-[Línea Base para un Servidor Web] (LineaBase1)
-[algo](Bienvenido)
+*[Bienvenido](Bienvenido)
+*[Línea Base para un Servidor Web] (Linea-Base-Servidor-Http)
+
 
 Saludos
