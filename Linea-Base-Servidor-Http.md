@@ -37,10 +37,10 @@ yum update
 ```
 
 
+### Instalar Programas Básicos
+```
+yum install wget
+yum install nano
+```
 
 
-> asdasd
-asdasdasd
-asdasdasd
-
-Fin
