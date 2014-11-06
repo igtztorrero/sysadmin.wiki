@@ -24,6 +24,13 @@ El historial de comandos se guarda por default en: ~/.bash_history
 Lo puedes consultar con el comando: history | less
 
 
+### Cambiar Zona Horaria
+```
+cd /etc
+mv localtime localtime.bak
+ln -sf /usr/share/zoneinfo/America/Monterrey localtime
+```
+
 ### Actualizar Sistema Operativo
 ``` 
 yum update
