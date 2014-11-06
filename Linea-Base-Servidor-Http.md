@@ -9,15 +9,15 @@ Las carácteristicas a instalar son:
 ### Historial Ilimitado de Comandos
 Con el objetivo de tener un historial de todos los comandos que se han ejecutado en nuestro servidor, configuraremos el **Historial Ilimitado de Comandos**
 
-Agregar estas lineas al  
+Agregar estas lineas al  archivo ~/.bash_profile
 ```
 vi ~/.bash_profile
-	# Agregar estas lineas que definen las variables de ambiente para bash
-	export HISTFILESIZE=
-	export HISTSIZE=
-	export HISTTIMEFORMAT="[%F %T] "
-```
+# Historial ilimitado de comandos
+export HISTFILESIZE=
+export HISTSIZE=
+export HISTTIMEFORMAT="[%F %T] "
 
+```
 
 El historial de comandos se guarda por default en: ~/.bash_history
 Lo puedes consultar con el comando: history | less
