@@ -12,6 +12,7 @@ Con el objetivo de tener un historial de todos los comandos que se han ejecutado
 Agregar estas lineas al  archivo ~/.bash_profile
 ```
 vi ~/.bash_profile
+
 # Historial ilimitado de comandos
 export HISTFILESIZE=
 export HISTSIZE=
