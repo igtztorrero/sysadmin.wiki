@@ -5,7 +5,7 @@ La protección del acceso SSH se logra mediante:
 * Cambiar el puerto default de ssh
 * Configurar el firewall para permitir 3 intentos de login en 5 minutos
 
-### Impedir el acceso al usuario root
+### Crear usuario para accesar SSH
 Voy a crear un usuario nuevo, que será el que firmará via remota al servidor. Después voy a configurar el servicio sshd, para que no permita el acceso a root, y solo lo permita a mi usuario personal.
 
 ````
@@ -29,16 +29,19 @@ Port 17722
 Protocol 2
 MaxAuthTries 1
 LoginGraceTime 30 
-AllowUsers juanp joseg luisz
+AllowUsers root juanp joseg
 
 # Reiniciar servicio
 service sshd restart
 Stopping sshd:                                             [  OK  ]
 Starting sshd:                                             [  OK  ]
+````
 
-# Probar el acceso al servidor desde tu PC, usando el usuario juanp y despues cambiando a root
+### Probar acceso con usuario nuevo
+A continuacion probaremos el acceso a nuestro servidor usando el nuevo usuario creado. Una vez adentro, cambiaremos de usuario a root, usando el comando "su" y por ultimo cerraremos sesión.
+````
 ssh jperez@50.30.33.27
-jperez@50.30.33.27's password: 
+jperez@50.30.33.27's password: *****
 Last login: Fri Nov  7 14:36:18 2014 from 201.164.138.110
 [jperez@usve ~]$ su -
 Password: ***** <password de root>
@@ -49,3 +52,22 @@ logout
 [jperez@usve ~]$ exit
 logout
 Connection to 50.30.33.27 closed.
+````
+
+### Impedir acceso al root
+Una vez que probamos el acceso a nuestro servidor con el usuario juanp, vamos a eliminar el acceso al usuario root.
+````
+vi /etc/ssh/sshd_config
+AllowUsers juanp joseg
+
+# Reiniciar servicio
+service sshd restart
+Stopping sshd:                                             [  OK  ]
+Starting sshd:                                             [  OK  ]
+
+# Probar el acceso desde tu terminal usando el usuario root
+ssh root@50.30.33.27
+root@50.30.33.27's password: *****
+Received disconnect from 50.30.33.27: 2: Too many authentication failures for root
+````
+Aun y cuando escribimos el password correcto, el acceso para el usuario root ha sido bloqueado.
