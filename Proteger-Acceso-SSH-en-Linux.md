@@ -8,7 +8,7 @@ La protección del acceso SSH se logra mediante:
 ### Impedir el acceso al usuario root
 Voy a crear un usuario nuevo, que será el que firmará via remota al servidor. Después voy a configurar el servicio sshd, para que no permita el acceso a root, y solo lo permita a mi usuario personal.
 
-``
+````
 # Crear el usuario juanp
 adduser juanp
 passwd juanp
