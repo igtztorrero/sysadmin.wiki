@@ -35,3 +35,17 @@ AllowUsers juanp joseg luisz
 service sshd restart
 Stopping sshd:                                             [  OK  ]
 Starting sshd:                                             [  OK  ]
+
+# Probar el acceso al servidor desde tu PC, usando el usuario juanp y despues cambiando a root
+ssh jperez@50.30.33.27
+jperez@50.30.33.27's password: 
+Last login: Fri Nov  7 14:36:18 2014 from 201.164.138.110
+[jperez@usve ~]$ su -
+Password: ***** <password de root>
+[root@usve ~]# whoami
+root
+[root@usve ~]# exit
+logout
+[jperez@usve ~]$ exit
+logout
+Connection to 50.30.33.27 closed.
