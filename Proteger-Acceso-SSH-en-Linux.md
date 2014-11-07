@@ -3,7 +3,7 @@ Como ya sabemos el programa SSH es la forma tradicional para administrar un serv
 La protección del acceso SSH se logra mediante:
 * Impedir el acceso remoto al usuario root
 * Cambiar el puerto default de ssh
-* Configurar el firewall para permitir 3 intentos de login en 5 minutos
+* Configurar el firewall para permitir solo 3 intentos de login en 5 minutos
 
 ### Crear usuario para accesar SSH
 Voy a crear un usuario nuevo, que será el que firmará via remota al servidor. Después voy a configurar el servicio sshd, para que no permita el acceso a root, y solo lo permita a mi usuario personal.
@@ -55,7 +55,7 @@ Connection to 50.30.33.27 closed.
 ````
 
 ### Impedir acceso al root
-Una vez que probamos el acceso a nuestro servidor con el usuario juanp, vamos a eliminar el acceso al usuario root.
+Una vez que probamos el acceso a nuestro servidor con el usuario juanp, vamos a eliminar el acceso al usuario root, eliminandolo de la variable AllowUsers en el archivo de configuracion del sshd.
 ````
 vi /etc/ssh/sshd_config
 AllowUsers juanp joseg
@@ -71,3 +71,4 @@ root@50.30.33.27's password: *****
 Received disconnect from 50.30.33.27: 2: Too many authentication failures for root
 ````
 Aun y cuando escribimos el password correcto, el acceso para el usuario root ha sido bloqueado.
+
