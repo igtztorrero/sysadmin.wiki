@@ -58,7 +58,7 @@ Es IMPORTANTE que una vez que hayamos terminado las pruebas del firewall comenta
 
 ### Configuración Básica de Firewall 
 El siguiente script realiza la configuración básica del firewall (servicio iptables) para permitir:
-* Acceso al servicio SSH mediante el puerto 22 y 27722
+* Acceso al servicio SSH mediante el puerto 22 y 17722
 * Permitir SOLAMENTE 3 intentos de login al ssh, durante un periodo de 5 minutos
 * Acceso al servicio de servidor web, mediante el puerto 80 y 443
 
@@ -107,4 +107,27 @@ iptables -Z
 service iptables save
 service iptables restart
 
+```
+
+### Ejecutar script que define el firewall
+```
+cd /root
+chmod +x myfirewall.sh
+./myfirewall.sh
+iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
+iptables: Setting chains to policy ACCEPT: nat mangle filte[  OK  ]
+iptables: Flushing firewall rules:                         [  OK  ]
+iptables: Unloading modules:                               [  OK  ]
+iptables: Applying firewall rules:                         [  OK  ]
+
+# Revisar nuevas configuracion
+iptables -L -V -n
+```
+
+### Eliminar acceso al puerto default de ssh (22)
+Una vez que hayamos probado el acceso al ssh, usando el nuevo puerto (17722) podemos cerrar el acceso a recibir conexiones por el puerto 22, comentariando la linea de la regla INPUT del puerto 22 y volviendo a ejecutar el script que define nuestro firewall.
+```
+vi /root/myfirewall.sh
+#iptables -A INPUT -p TCP --dport 22    -m state --state NEW -j sshchain
+/root/myfirewall.sh
 ```
