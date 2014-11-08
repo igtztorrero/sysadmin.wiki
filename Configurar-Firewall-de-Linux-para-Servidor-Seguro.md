@@ -59,7 +59,8 @@ Es IMPORTANTE que una vez que hayamos terminado las pruebas del firewall comenta
 ### Configuración Básica de Firewall 
 El siguiente script realiza la configuración básica del firewall (servicio iptables) para permitir:
 * Acceso al servicio SSH mediante el puerto 22 y 27722
-* Acceso al servicio de servidor web, mediante el puerto 80
+* Permitir SOLAMENTE 3 intentos de login al ssh, durante un periodo de 5 minutos
+* Acceso al servicio de servidor web, mediante el puerto 80 y 443
 
 Contenido del script /root/myfirewall.sh
 ```
