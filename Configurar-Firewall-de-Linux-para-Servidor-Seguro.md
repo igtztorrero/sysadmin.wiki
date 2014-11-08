@@ -60,6 +60,7 @@ Es IMPORTANTE que una vez que hayamos terminado las pruebas del firewall comenta
 El siguiente script realiza la configuración básica del firewall (servicio iptables) para permitir:
 * Acceso al servicio SSH mediante el puerto 22 y 27722
 * Acceso al servicio de servidor web, mediante el puerto 80
+
 Contenido del script /root/myfirewall.sh
 ```
 #!/bin/bash
@@ -77,7 +78,7 @@ iptables -P INPUT   DROP
 # Permit only 3 fail attempts to login into ssh, during a 5 minutes period
 # every time the user try to login, start the 5 minutes period.
 # We use module "recent" to create a list named: "sshlist"
-# Create chain. 
+# Create chain.
 # Add connection to list: sshlist.
 # Is 4th attempt in 5 minutes ? => Drop connection don't answer
 # Accept connection
@@ -87,24 +88,22 @@ iptables -A sshchain -m recent --update --name sshlist --seconds 300 --hitcount 
 iptables -A sshchain -j ACCEPT
 
 # INPUT Chain
-# Accept all from localhost. Accept conenctions from socket with state related or established
-# If destination port is 22 jumpt to sshchain
+# Accept all from localhost. Accept connection from socket related or established
+# If destination port is 22 or 17722 jumpt to sshchain
 iptables -A INPUT -i lo -j ACCEPT
 iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
 iptables -A INPUT -p TCP --dport 22    -m state --state NEW -j sshchain
-iptables -A INPUT -p TCP --dport 27722 -m state --state NEW -j sshchain
+iptables -A INPUT -p TCP --dport 17722 -m state --state NEW -j sshchain
 
 # OUTPUT Chain
-# Send all from localhost
-# Send information info if source port is 22 and state socket is established
+# Permit all trafic from localhost interfase
+# Permit all trafic in socket with state ESTABLISHED on source port: 22,80,443,17722
 iptables -A OUTPUT -o lo -j ACCEPT
-iptables -A OUTPUT -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT
+iptables -A OUTPUT -p tcp -m multiport --sports 22,17722,80,443 -m state --state ESTABLISHED -j ACCEPT
 
 # Reset counters. Save iptable file. Restart service
 iptables -Z
 service iptables save
 service iptables restart
-
-
 
 ```
