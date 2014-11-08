@@ -43,4 +43,15 @@ yum install wget
 yum install nano
 ```
 
-
+### Mantener a tiempo el servidor
+Si estas usando un VPS seguramente la fecha y hora de tu servidor, estará correctos, además no podras cambiar la fecha ni hora, ya que dependen del reloj del contenedor de servidores. Por tanto no ocupas realizar estos pasos. Para mantener a tiempo nuestro servidor usamos el servicio ntp
+```
+#Instalar servicio
+yum install ntp
+#Configurar servicio para autoiniciar --> chkconfig --levels 235 ntpd on
+chkconfig ntpd on	
+#Configurar servidor a usar como fuente de tiempo
+ntpdate pool.ntp.org		Synchronize the system clock with 0.pool.ntp.org server:
+#Iniciar servicio
+service ntpd start
+```
