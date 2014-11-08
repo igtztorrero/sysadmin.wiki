@@ -131,3 +131,7 @@ vi /root/myfirewall.sh
 #iptables -A INPUT -p TCP --dport 22    -m state --state NEW -j sshchain
 /root/myfirewall.sh
 ```
+
+### Referencias:
+http://www.thegeekstuff.com/2011/06/iptables-rules-examples/
+http://thiemonagel.de/2006/02/preventing-brute-force-attacks-using-iptables-recent-matching/
