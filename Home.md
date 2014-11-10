@@ -4,6 +4,7 @@
 1. [Línea Base para un Servidor Web] (Linea-Base-Servidor-Http)
 1. [Proteger Acceso SSH](Proteger-Acceso-SSH-en-Linux)
 1. [Configurar Firewall para Servidor Seguro] (Configurar-Firewall-de-Linux-para-Servidor-Seguro)
+1. [Instalar Nginx con Php] (Instalar-Nginx-con-Php)
 
 
 Saludos
