@@ -31,11 +31,43 @@ El historial de comandos se guarda por default en: ~/.bash_history
 Lo puedes consultar con el comando: history | less
 
 
+### Definir Nombre del Servidor
+```
+vi /etc/sysconfig/network
+HOSTNAME="midominio.com"
+
+vi /etc/hosts
+127.0.0.1 midominio.com
+myip.99.99.99 midomino.com
+
+# ejecutar hostname
+hostname midominio.com
+
+# reiniciar servidor
+shutdown now -r
+
+```
+
+### Cambiar Servidor de Nombres de Dominio
+``` 
+vi /etc/resolv.conf
+# Poner los servidores de Google, si es que no confias en tu proveedor
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+
+# Idenfificar el nombre de nuestro adaptador normalmente: eth0, venet0
+ifconfig
+
+# Editar archivo de configuracion de adaptador de red
+vi /etc/sysconfig/network-scripts/ifcfg-eth0
+# No modificar el archivo /etc/resolv.conf
+PEERDNS=no
+``` 
+
 ### Actualizar Sistema Operativo
 ``` 
 yum update
 ```
-
 
 ### Instalar Programas Básicos
 ```
@@ -55,3 +87,4 @@ ntpdate pool.ntp.org		Synchronize the system clock with 0.pool.ntp.org server:
 #Iniciar servicio
 service ntpd start
 ```
+
