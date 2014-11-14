@@ -72,7 +72,7 @@ nginx -t
 ```
 
 Configurar algunas variables
-...
+```
 vi /etc/nginx/nginx.conf
 
 ...
@@ -96,7 +96,7 @@ http {
 	gzip  on;
 
 }
-...
+```
 
 
 Configuracion de Dominios
@@ -117,6 +117,7 @@ Hay muchos ejemplos de configuracion de NGinx en: http://wiki.nginx.org/Configur
 
 Crear archivo de configuracion para nuestro dominio
 ----
+```
 # Crear archivo cambiando midominio.com por el nombre de tu dominio
 vi /etc/nginx/conf.d/midominio.com
 
@@ -156,9 +157,11 @@ server {
     }
 
 }
-
+```
 
 Crear directorio para nuestro dominio
+---
+```
 	# Crear usuario para ftp, sin directorio en /home y sin acceso a ssh
 	adduser -M -s /sbin/nologin midominiousr
 
@@ -178,12 +181,14 @@ Crear directorio para nuestro dominio
 <p>Bienvenido a MiDominio.com</p>
 </body>
 </html>
-
+```
 
 
 Probar el nuevo dominio
 -----
+```
 service nginx restart
+```
 asegurarse el dns de tu dominio este apuntando a la direccion ip de tu servidor
 en tu browser visitar: midominio.com y deberá salir nuestra pagina de bienvenida
 
@@ -192,6 +197,7 @@ en tu browser visitar: midominio.com y deberá salir nuestra pagina de bienvenid
 
 Instalar PHP
 -----
+```
 yum install php-fpm
 chkconfig php-fpm on
 
@@ -199,12 +205,12 @@ vi /etc/php.ini
 	...
 	cgi.fix_pathinfo=0
 	...
-Reconfigurar PHP-FPM para redefinir usuario y grupo de ejecucion de php en web
-	vi /etc/php-fpm/www.conf
-		...
-		user = nginx
-		group = nginx
-		...
+# Reconfigurar PHP-FPM para redefinir usuario y grupo de ejecucion de php en web
+vi /etc/php-fpm/www.conf
+	...
+	user = nginx
+	group = nginx
+	...
 
 #Iniciar servicio
 service php-fpm start
@@ -225,6 +231,7 @@ vi phpinfo.php
 	<?php phpinfo(); ?>
 Visitar http://dominio2.com/phpinfo.php se debera mostrar la pagina de phpinfo()
 
+```
 
 ### Referencias
 http://codecondo.com/wordpress-tutorials-digitalocean/
