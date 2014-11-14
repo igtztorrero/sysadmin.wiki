@@ -65,37 +65,38 @@ Normalmente en Nginx tendras:
 * Directorio de configuracion de dominios: /etc/nginx/conf.d
 
 Para probar la configuracion de Nginx
+```
 nginx -t
   nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
   nginx: configuration file /etc/nginx/nginx.conf test is successful
-
+```
 
 Configurar algunas variables
-
+...
 vi /etc/nginx/nginx.conf
-	...
 
-	# set worker_processes based on your cpu cores or auto
-	worker_processes  auto;
+...
+# set worker_processes based on your cpu cores or auto
+worker_processes  auto;
 
-	http {
-		# para nombres de dominio largos hasta 64 caracteres
-		server_names_hash_bucket_size 64;
+http {
+	# para nombres de dominio largos hasta 64 caracteres
+	server_names_hash_bucket_size 64;
 
-		# use sendfile() instead of read()+write()
-	    sendfile        on;
+	# use sendfile() instead of read()+write()
+	sendfile        on;
 	    
-	    # send http head in one packet
-	    tcp_nopush     on;
+	# send http head in one packet
+	tcp_nopush     on;
 
-	    # timeout for keep-alive connections
-	    keepalive_timeout  120;
+	# timeout for keep-alive connections
+	keepalive_timeout  120;
 
-	    # use compression
-	    gzip  on;
+	# use compression
+	gzip  on;
 
-	}
-	...
+}
+...
 
 
 Configuracion de Dominios
