@@ -76,7 +76,7 @@ yum install nano
 ```
 
 ### Mantener a tiempo el servidor
-Si estas usando un VPS seguramente la fecha y hora de tu servidor, estará correctos, además no podras cambiar la fecha ni hora, ya que dependen del reloj del contenedor de servidores. Por tanto no ocupas realizar estos pasos. Para mantener a tiempo nuestro servidor usamos el servicio ntp
+Si estas usando un VPS seguramente la fecha y hora de tu servidor, estará correctos, además no podras cambiar la fecha ni hora, ya que dependen del reloj del contenedor de servidores. Por tanto no ocupas realizar estos pasos. Para mantener a tiempo nuestro servidor usamos el servicio NTP
 ```
 #Instalar servicio
 yum install ntp
